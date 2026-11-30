@@ -2,26 +2,28 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Simon Says</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная №5: Simon Says</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="game-container">
+        <h1>Симон говорит</h1>
+        
+        <div class="stats">
+            <div>Уровень: <strong id="levelDisplay">0</strong></div>
+            <div id="statusDisplay">Нажмите «Старт»</div>
+        </div>
 
-    <h1>Игра Simon</h1>
-    
-    <!-- Экран для вывода счета и сообщений -->
-    <div id="status">Нажмите «Старт»</div>
+        <div class="board" id="board">
+            <div class="pad pad-green" data-id="0"></div>
+            <div class="pad pad-red" data-id="1"></div>
+            <div class="pad pad-yellow" data-id="2"></div>
+            <div class="pad pad-blue" data-id="3"></div>
+        </div>
 
-    <!-- Игровое поле 2x2 -->
-    <div class="game-board">
-        <div class="sector" id="btn-0"></div>
-        <div class="sector" id="btn-1"></div>
-        <div class="sector" id="btn-2"></div>
-        <div class="sector" id="btn-3"></div>
+        <button id="startBtn" class="start-btn">Старт</button>
     </div>
-
-    <button id="start-btn">Старт</button>
-
     <script src="script.js"></script>
 </body>
 </html>
