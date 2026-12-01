@@ -18,7 +18,9 @@ const sounds = {
     0: 329.63, 
     1: 261.63, 
     2: 392.00, 
-    3: 440.00 
+    3: 440.00,
+    4: 493.88,
+    5: 523.25
 };
 
 function playSound(padIndex) {
@@ -30,7 +32,7 @@ function playSound(padIndex) {
     const oscillator = audioCtx.createOscillator();
     const gainNode = audioCtx.createGain();
 
-    oscillator.type = 'sine'; // Тип волны (синусоида — мягкий звук)
+    oscillator.type = 'sine'; 
     oscillator.frequency.value = sounds[padIndex];
 
     gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
@@ -48,7 +50,7 @@ function delay(ms) {
 }
 
 function getRandomPadIndex() {
-    return Math.floor(Math.random() * 4);
+    return Math.floor(Math.random() * pads.length);
 }
 
 function updateUI() {
@@ -65,7 +67,7 @@ async function flashPad(padIndex, duration = 400) {
     await delay(duration);
     
     pad.classList.remove('active');
-    await delay(150); // Пауза между вспышками
+    await delay(150); 
 }
 
 async function playSequence() {
@@ -75,14 +77,14 @@ async function playSequence() {
     await delay(500);
 
     for (let i = 0; i < state.sequence.length; i++) {
-        // Если игра была сброшена во время показа, прерываемся
         if (!state.isPlaying) return; 
         await flashPad(state.sequence[i]);
     }
 
     state.isComputerTurn = false;
-    state.playerSequence = []; // Сбрасываем ввод игрока для нового раунда
+    state.playerSequence = [];
     statusDisplay.textContent = 'Твой ход!';
+    console.log(state.sequence)
 }
 
 async function nextRound() {
@@ -111,11 +113,13 @@ async function handlePlayerClick(e) {
     if (!state.isPlaying || state.isComputerTurn) return;
 
     const pad = e.currentTarget;
+    console.log(pad)
     const padIndex = parseInt(pad.dataset.id, 10);
 
     pad.classList.add('active');
     playSound(padIndex);
     setTimeout(() => pad.classList.remove('active'), 200);
+    
 
     state.playerSequence.push(padIndex);
 
@@ -127,7 +131,6 @@ async function handlePlayerClick(e) {
 
     if (state.playerSequence.length === state.sequence.length) {
         statusDisplay.textContent = 'Отлично!';
-        await delay(1000); 
         if (state.isPlaying) {
             nextRound();
         }
