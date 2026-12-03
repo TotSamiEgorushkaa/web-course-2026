@@ -120,7 +120,6 @@ async function handlePlayerClick(e) {
     playSound(padIndex);
     setTimeout(() => pad.classList.remove('active'), 200);
     
-
     state.playerSequence.push(padIndex);
 
     const currentIndex = state.playerSequence.length - 1;
