@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная №7: Лента постов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-header__inner">
+            <h1 class="app-header__title">Лента постов</h1>
+            <label class="search">
+                <span class="visually-hidden">Поиск по заголовку</span>
+                <input id="searchInput" class="search__input" type="search"
+                       placeholder="Поиск по заголовку…" autocomplete="off">
+            </label>
+            <p id="counter" class="counter" aria-live="polite"></p>
+        </div>
+    </header>
+
+    <main class="feed">
+        <ul id="postsList" class="posts"></ul>
+
+        <!-- «Страж»: когда он приближается к нижнему краю окна, грузится следующая порция -->
+        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+
+        <div class="status" aria-live="polite">
+            <div id="loader" class="loader" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Загрузка…</span>
+            </div>
+
+            <div id="errorBox" class="error" role="alert" hidden>
+                <p id="errorText" class="error__text"></p>
+                <button id="retryBtn" class="error__retry" type="button">Повторить</button>
+            </div>
+
+            <p id="endMessage" class="note" hidden>Больше постов нет</p>
+            <p id="emptyMessage" class="note" hidden>Ничего не найдено</p>
+        </div>
+    </main>
+
+    <template id="postTemplate">
+        <li class="post-card">
+            <h2 class="post-card__title"></h2>
+            <p class="post-card__body"></p>
+            <footer class="post-card__meta">
+                <span>Автор: <strong class="post-card__author"></strong></span>
+                <span>Пост №<span class="post-card__id"></span></span>
+            </footer>
+        </li>
+    </template>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
