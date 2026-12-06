@@ -1,34 +1,9 @@
 {
   "todos": [
-    {
-      "id": 1,
-      "title": "Прочитать документацию по React",
-      "completed": true,
-      "createdAt": 1796000000000
-    },
-    {
-      "id": 2,
-      "title": "Сделать сортировку на сервере",
-      "completed": false,
-      "createdAt": 1796000100000
-    },
-    {
-      "id": 3,
-      "title": "apple pie recipe",
-      "completed": false,
-      "createdAt": 1796000200000
-    },
-    {
-      "id": 4,
-      "title": "Zebra",
-      "completed": true,
-      "createdAt": 1796000300000
-    },
-    {
-      "id": 5,
-      "title": "Позвонить в банк",
-      "completed": false,
-      "createdAt": 1796000400000
-    }
+    { "id": 1, "title": "Прочитать документацию по React", "completed": true, "createdAt": 1796000000000 },
+    { "id": 2, "title": "Сделать сортировку на сервере", "completed": false, "createdAt": 1796000100000 },
+    { "id": 3, "title": "apple pie recipe", "completed": false, "createdAt": 1796000200000 },
+    { "id": 4, "title": "Zebra", "completed": true, "createdAt": 1796000300000 },
+    { "id": 5, "title": "Позвонить в банк", "completed": false, "createdAt": 1796000400000 }
   ]
 }
