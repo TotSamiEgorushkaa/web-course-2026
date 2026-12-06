@@ -10,6 +10,7 @@
   <main class="game">
     <h1 class="game__title">Змейка</h1>
     <p class="game__score">Счёт: <span id="score">0</span></p>
+    <p class="game__bounces">Отскоки от стены: <span id="bounces">0</span></p>
 
     <div class="game__field">
       <canvas id="canvas" width="400" height="400"></canvas>
@@ -21,7 +22,7 @@
       </div>
     </div>
 
-    <p class="game__hint">Управление: стрелки на клавиатуре</p>
+    <p class="game__hint">Управление: стрелки на клавиатуре. Змейка отскакивает от стен, но число отскоков ограничено</p>
   </main>
 
 <script type="module" src="script.js"></script>

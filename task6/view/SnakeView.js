@@ -1,10 +1,10 @@
-
 export class SnakeView {
 
   constructor(elements, cellSize, colors) {
     this.canvas = elements.canvas;
     this.ctx = elements.canvas.getContext('2d');
     this.scoreElement = elements.score;
+    this.bouncesElement = elements.bounces;
     this.overlay = elements.overlay;
     this.finalScoreElement = elements.finalScore;
     this.restartButton = elements.restartButton;
@@ -18,6 +18,7 @@ export class SnakeView {
     this.drawApple(state.apple);
     this.drawSnake(state.snake);
     this.updateScore(state.score);
+    this.updateBounces(state.bounces, state.maxBounces);
     this.updateOverlay(state);
   }
 
@@ -79,6 +80,10 @@ export class SnakeView {
 
   updateScore(score) {
     this.scoreElement.textContent = String(score);
+  }
+
+  updateBounces(used, max) {
+    this.bouncesElement.textContent = used + '/' + max;
   }
 
   updateOverlay(state) {

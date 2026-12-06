@@ -12,13 +12,15 @@ function init() {
     CONFIG.cols,
     CONFIG.rows,
     CONFIG.initialLength,
-    CONFIG.maxQueuedTurns
+    CONFIG.maxQueuedTurns,
+    CONFIG.maxBounces
   );
 
   const view = new SnakeView(
     {
       canvas: canvas,
       score: document.getElementById('score'),
+      bounces: document.getElementById('bounces'),
       overlay: document.getElementById('overlay'),
       finalScore: document.getElementById('final-score'),
       restartButton: document.getElementById('restart'),

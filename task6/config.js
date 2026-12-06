@@ -5,6 +5,7 @@ export const CONFIG = Object.freeze({
   initialLength: 3,     
   moveInterval: 150,   
   maxQueuedTurns: 2,   
+  maxBounces: 3,      
   colors: Object.freeze({
     background: '#14151a',
     grid: '#1d1f27',

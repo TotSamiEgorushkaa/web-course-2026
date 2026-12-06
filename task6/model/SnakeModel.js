@@ -3,11 +3,12 @@ import { DIRECTIONS } from './directions.js';
 
 export class SnakeModel {
 
-  constructor(cols, rows, initialLength, maxQueuedTurns) {
+  constructor(cols, rows, initialLength, maxQueuedTurns, maxBounces) {
     this.cols = cols;
     this.rows = rows;
     this.initialLength = initialLength;
     this.maxQueuedTurns = maxQueuedTurns;
+    this.maxBounces = maxBounces;
     this.reset();
   }
 
@@ -24,6 +25,7 @@ export class SnakeModel {
     this.turnQueue = [];   
     this.apple = null;
     this.score = 0;
+    this.bounces = 0;
     this.gameOver = false;
 
     this.spawnApple();
@@ -58,9 +60,14 @@ export class SnakeModel {
       y: head.y + this.direction.y,
     };
 
+    if (this.isOutOfBounds(nextHead)) {
+      this.bounceOffWall();
+      return;
+    }
+
     const willEat = this.isApple(nextHead);
 
-    if (this.checkCollision(nextHead, willEat)) {
+    if (this.hitsBody(nextHead, willEat)) {
       this.gameOver = true;
       return;
     }
@@ -80,13 +87,36 @@ export class SnakeModel {
     }
   }
 
-  checkCollision(nextHead, grow) {
-    const hitsWall =
-      nextHead.x < 0 || nextHead.x >= this.cols ||
-      nextHead.y < 0 || nextHead.y >= this.rows;
+  isOutOfBounds(cell) {
+    return cell.x < 0 || cell.x >= this.cols ||
+           cell.y < 0 || cell.y >= this.rows;
+  }
 
-    if (hitsWall) return true;
+  bounceOffWall() {
+    if (this.bounces >= this.maxBounces) {
+      this.gameOver = true;   
+      return;
+    }
+    this.bounces += 1;
+    this.reverseSnake();
+  }
 
+  reverseSnake() {
+    this.snake.reverse();
+
+    if (this.snake.length > 1) {
+      this.direction = {
+        x: this.snake[0].x - this.snake[1].x,
+        y: this.snake[0].y - this.snake[1].y,
+      };
+    } else {
+      this.direction = { x: 0 - this.direction.x, y: 0 - this.direction.y };  
+    }
+
+    this.turnQueue = [];
+  }
+
+  hitsBody(nextHead, grow) {
     const bodyToCheck = grow ? this.snake : this.snake.slice(0, -1);
     return bodyToCheck.some((s) => s.x === nextHead.x && s.y === nextHead.y);
   }
@@ -129,6 +159,8 @@ export class SnakeModel {
       snake: this.snake.map((s) => ({ x: s.x, y: s.y })),
       apple: this.apple ? { x: this.apple.x, y: this.apple.y } : null,
       score: this.score,
+      bounces: this.bounces,
+      maxBounces: this.maxBounces,
       gameOver: this.gameOver,
     };
   }
