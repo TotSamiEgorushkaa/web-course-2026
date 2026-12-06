@@ -1,15 +1,5 @@
-/**
- * Дебаунс: откладывает вызов fn до тех пор, пока в течение waitMs
- * не было новых вызовов. Каждый новый вызов сбрасывает таймер.
- *
- * Реализация на setTimeout/clearTimeout, без библиотек.
- *
- * @template {(...args: any[]) => void} F
- * @param {F} fn
- * @param {number} waitMs
- * @returns {((...args: Parameters<F>) => void) & { cancel: () => void }}
- */
-export function debounce(fn, waitMs) {
+export function debounce(fn, wait) {
+    const getDelay = typeof wait === 'function' ? wait : () => wait;
     let timerId = null;
 
     const debounced = (...args) => {
@@ -17,7 +7,7 @@ export function debounce(fn, waitMs) {
         timerId = setTimeout(() => {
             timerId = null;
             fn(...args);
-        }, waitMs);
+        }, getDelay(...args));
     };
 
     debounced.cancel = () => {

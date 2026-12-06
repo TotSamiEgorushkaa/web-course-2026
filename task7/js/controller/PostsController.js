@@ -1,48 +1,33 @@
 import { ApiError } from '../model/PostsApi.js';
 import { debounce } from '../utils/debounce.js';
 
-/**
- * Контроллер связывает модель, API и представление.
- * Здесь живёт весь «сценарий»: когда грузить, что и когда перерисовывать.
- */
 export class PostsController {
     #model;
     #api;
     #view;
     #pageSize;
-    #searchDebounceMs;
+    #search;
 
-    /**
-     * @param {{
-     *   model: import('../model/PostsModel.js').PostsModel,
-     *   api: import('../model/PostsApi.js').PostsApi,
-     *   view: import('../view/PostsView.js').PostsView,
-     *   pageSize: number,
-     *   searchDebounceMs: number
-     * }} deps
-     */
-    constructor({ model, api, view, pageSize, searchDebounceMs }) {
+    constructor({ model, api, view, pageSize, search }) {
         this.#model = model;
         this.#api = api;
         this.#view = view;
         this.#pageSize = pageSize;
-        this.#searchDebounceMs = searchDebounceMs;
+        this.#search = search;
     }
 
     init() {
-        this.#view.bindSearch(debounce((query) => this.#onSearch(query), this.#searchDebounceMs));
+        this.#view.bindSearch(debounce(
+            (query) => this.#onSearch(query),
+            (query) => this.#searchDelayFor(query)
+        ));
         this.#view.bindRetry(() => this.#onRetry());
         this.#view.bindReachEnd(() => this.loadMore());
 
         this.#syncStatus();
-        this.loadMore(); // первая порция при загрузке страницы
+        this.loadMore();
     }
 
-    /**
-     * Подгружает следующую порцию постов.
-     * Повторные вызовы во время загрузки или после ошибки безопасно игнорируются —
-     * это исключает параллельные запросы и бесконечные повторы при сбое сети.
-     */
     async loadMore() {
         if (!this.#model.canLoad) return;
 
@@ -55,8 +40,7 @@ export class PostsController {
                 limit: this.#pageSize
             });
             const added = this.#model.commitPage(page, this.#pageSize);
-            // Фильтр применяется к новой порции в момент её прихода,
-            // поэтому смена запроса во время загрузки ничего не ломает.
+
             this.#view.appendPosts(this.#model.filter(added));
         } catch (error) {
             const message = error instanceof ApiError
@@ -70,12 +54,17 @@ export class PostsController {
         this.#view.rearmSentinel();
     }
 
+    #searchDelayFor(query) {
+        const { shortQueryMaxLength, shortQueryDebounceMs, longQueryDebounceMs } = this.#search;
+        return query.trim().length <= shortQueryMaxLength ? shortQueryDebounceMs : longQueryDebounceMs;
+    }
+
     #onSearch(query) {
         if (!this.#model.setQuery(query)) return;
 
         this.#view.renderPosts(this.#model.visiblePosts);
         this.#syncStatus();
-        // После фильтрации список мог стать коротким — возможно, нужно догрузить данные.
+
         this.#view.rearmSentinel();
     }
 

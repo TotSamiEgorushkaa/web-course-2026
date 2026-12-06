@@ -32,7 +32,6 @@
     box-sizing: border-box;
 }
 
-/* display у наших блоков иначе перебил бы атрибут hidden */
 [hidden] {
     display: none !important;
 }
@@ -53,8 +52,6 @@ body {
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
-
-/* ---------- шапка ---------- */
 
 .app-header {
     position: sticky;
@@ -104,8 +101,6 @@ body {
     color: var(--muted);
 }
 
-/* ---------- лента ---------- */
-
 .feed {
     max-width: 720px;
     margin: 0 auto;
@@ -142,7 +137,7 @@ body {
 
 .post-card__body {
     margin: 0 0 0.8rem;
-    white-space: pre-line; /* в body от сервера есть переводы строк */
+    white-space: pre-line;
     overflow-wrap: anywhere;
 }
 
@@ -157,8 +152,6 @@ body {
 .sentinel {
     height: 1px;
 }
-
-/* ---------- статусы ---------- */
 
 .status {
     display: grid;
@@ -220,8 +213,6 @@ body {
     margin: 0;
     color: var(--muted);
 }
-
-/* ---------- анимации ---------- */
 
 @keyframes appear {
     from { opacity: 0; transform: translateY(6px); }

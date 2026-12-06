@@ -1,12 +1,4 @@
-/**
- * Ошибка слоя доступа к данным. Сообщение предназначено для пользователя,
- * технические детали лежат в cause.
- */
 export class ApiError extends Error {
-    /**
-     * @param {string} message
-     * @param {{ cause?: unknown, status?: number }} [options]
-     */
     constructor(message, { cause, status } = {}) {
         super(message, { cause });
         this.name = 'ApiError';
@@ -14,40 +6,15 @@ export class ApiError extends Error {
     }
 }
 
-/**
- * @typedef {Object} Post
- * @property {number} id
- * @property {number} userId
- * @property {string} title
- * @property {string} body
- */
-
-/**
- * @typedef {Object} PostsPage
- * @property {Post[]} posts
- * @property {number|null} total  общее число постов, если сервер его сообщил
- */
-
-/** Клиент JSONPlaceholder. Ничего не знает ни о DOM, ни о состоянии приложения. */
 export class PostsApi {
     #baseUrl;
     #timeoutMs;
 
-    /**
-     * @param {string} baseUrl
-     * @param {{ timeoutMs?: number }} [options]
-     */
     constructor(baseUrl, { timeoutMs = 10_000 } = {}) {
         this.#baseUrl = baseUrl;
         this.#timeoutMs = timeoutMs;
     }
 
-    /**
-     * Загружает одну «страницу» постов.
-     * @param {{ offset: number, limit: number }} range
-     * @returns {Promise<PostsPage>}
-     * @throws {ApiError}
-     */
     async fetchPage({ offset, limit }) {
         const url = new URL(`${this.#baseUrl}/posts`);
         url.searchParams.set('_start', String(offset));
@@ -83,7 +50,6 @@ export class PostsApi {
             : undefined;
     }
 
-    /** Приводит произвольный объект с сервера к известной форме Post. */
     static #toPost(raw) {
         return {
             id: Number(raw.id),
@@ -93,7 +59,6 @@ export class PostsApi {
         };
     }
 
-    /** Заголовок X-Total-Count есть не всегда (зависит от CORS), поэтому он необязателен. */
     static #readTotal(response) {
         const raw = response.headers.get('X-Total-Count');
         if (raw === null) return null;
@@ -101,7 +66,6 @@ export class PostsApi {
         return Number.isFinite(total) ? total : null;
     }
 
-    /** Превращает любое исключение в понятную пользователю ApiError. */
     static #toApiError(error) {
         if (error instanceof ApiError) return error;
 
@@ -111,7 +75,7 @@ export class PostsApi {
         if (error instanceof SyntaxError) {
             return new ApiError('Сервер вернул повреждённые данные.', { cause: error });
         }
-        // fetch отклоняет промис с TypeError при сетевом сбое
+
         return new ApiError(
             'Не удалось связаться с сервером. Проверьте подключение к интернету.',
             { cause: error }

@@ -1,7 +1,3 @@
-/**
- * Точка входа (composition root): единственное место, где собираются
- * зависимости. Глобальных переменных нет — модули изолированы.
- */
 import { CONFIG } from './js/config.js';
 import { PostsApi } from './js/model/PostsApi.js';
 import { PostsModel } from './js/model/PostsModel.js';
@@ -17,5 +13,5 @@ new PostsController({
     api,
     view,
     pageSize: CONFIG.pageSize,
-    searchDebounceMs: CONFIG.searchDebounceMs
+    search: CONFIG.search
 }).init();
