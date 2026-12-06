@@ -1,0 +1,319 @@
+:root {
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --text: #1d2433;
+    --muted: #667085;
+    --border: #e2e6ee;
+    --accent: #3b6cf6;
+    --accent-hover: #2f58cc;
+    --danger: #d64545;
+    --danger-bg: #fdecec;
+    --shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #12151c;
+        --surface: #1b2029;
+        --text: #e8ebf2;
+        --muted: #9aa3b5;
+        --border: #2a3140;
+        --accent: #6e93ff;
+        --accent-hover: #8aa7ff;
+        --danger: #ff7b7b;
+        --danger-bg: #3a1d1f;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- каркас ---------- */
+
+.app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.app__title {
+    margin: 0;
+    font-size: 2rem;
+    text-align: center;
+}
+
+/* ---------- кнопки и поля ---------- */
+
+.btn {
+    padding: 0.55rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn--filter {
+    font-weight: 500;
+}
+
+.btn--active {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+input[type='text'],
+select {
+    padding: 0.55rem 0.8rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type='text']:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ---------- форма добавления ---------- */
+
+.todo-form {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.todo-form__input {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+/* ---------- панель управления ---------- */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.filters {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.sort {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- счётчики ---------- */
+
+.stats {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin: 0;
+    color: var(--muted);
+}
+
+.stats strong {
+    color: var(--text);
+}
+
+/* ---------- список ---------- */
+
+.todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.todo-item__label {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: pointer;
+}
+
+.todo-item__label input[type='checkbox'] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.todo-item__title {
+    overflow-wrap: anywhere;
+}
+
+.todo-item--done .todo-item__title {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.todo-item__date {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.todo-item__edit {
+    flex: 1;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.todo-item__input {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.icon-btn {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.icon-btn--danger:hover {
+    color: var(--danger);
+    background: var(--danger-bg);
+}
+
+.empty {
+    margin: 1rem 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- импорт ---------- */
+
+.import {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+}
+
+.import__error {
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-radius: 8px;
+}
+
+/* ---------- режим json-server ---------- */
+
+.server-status {
+    min-height: 1.5rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+.server-status p {
+    margin: 0;
+}
+
+.server-status__error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mode-link {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.mode-link a {
+    color: var(--accent);
+}
