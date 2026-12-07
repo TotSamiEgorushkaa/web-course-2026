@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+data/*.sqlite
+data/*.sqlite-*
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
