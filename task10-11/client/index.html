@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="topbar__title">Zen-Money</h1>
+    <button id="themeToggle" class="btn btn--ghost" type="button">Тёмная тема</button>
+  </header>
+
+  <main class="layout">
+    <div id="message" class="message" role="alert" hidden></div>
+
+    <section class="card summary" aria-label="Сводка">
+      <div class="summary__item">
+        <span class="summary__label">Доходы</span>
+        <strong id="summaryIncome" class="amount amount--income">0,00</strong>
+      </div>
+      <div class="summary__item">
+        <span class="summary__label">Расходы</span>
+        <strong id="summaryExpense" class="amount amount--expense">0,00</strong>
+      </div>
+      <div class="summary__item">
+        <span class="summary__label">Баланс</span>
+        <strong id="summaryBalance" class="amount amount--income">0,00</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle" class="card__title">Новая операция</h2>
+      <form id="transactionForm" class="form" novalidate>
+        <div class="field">
+          <label for="txType">Тип</label>
+          <select id="txType">
+            <option value="expense">Расход</option>
+            <option value="income">Доход</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="txCategory">Категория</label>
+          <select id="txCategory"></select>
+        </div>
+        <div class="field">
+          <label for="txAmount">Сумма</label>
+          <input id="txAmount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="field">
+          <label for="txDate">Дата</label>
+          <input id="txDate" type="date">
+        </div>
+        <div class="field field--wide">
+          <label for="txComment">Комментарий</label>
+          <input id="txComment" type="text" maxlength="200" placeholder="Необязательно" autocomplete="off">
+        </div>
+        <div class="actions">
+          <button id="txSubmit" class="btn btn--primary" type="submit">Добавить</button>
+          <button id="txCancel" class="btn" type="button" hidden>Отмена</button>
+        </div>
+      </form>
+      <p id="txError" class="field-error" role="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Новая категория</h2>
+      <form id="categoryForm" class="form form--inline" novalidate>
+        <div class="field">
+          <label for="catName">Название</label>
+          <input id="catName" type="text" maxlength="50" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="catType">Тип</label>
+          <select id="catType">
+            <option value="expense">Расход</option>
+            <option value="income">Доход</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Создать категорию</button>
+        </div>
+      </form>
+      <p id="catError" class="field-error" role="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Фильтры</h2>
+      <form id="filterForm" class="form form--inline">
+        <div class="field">
+          <label for="filterCategory">Категория</label>
+          <select id="filterCategory"></select>
+        </div>
+        <div class="field">
+          <label for="filterType">Тип</label>
+          <select id="filterType">
+            <option value="">Все</option>
+            <option value="income">Доходы</option>
+            <option value="expense">Расходы</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterFrom">С даты</label>
+          <input id="filterFrom" type="date">
+        </div>
+        <div class="field">
+          <label for="filterTo">По дату</label>
+          <input id="filterTo" type="date">
+        </div>
+        <div class="actions">
+          <button id="filterReset" class="btn" type="button">Сбросить</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">Операции</h2>
+      <p id="transactionsStatus" class="status" hidden></p>
+      <ul id="transactionList" class="transactions"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
