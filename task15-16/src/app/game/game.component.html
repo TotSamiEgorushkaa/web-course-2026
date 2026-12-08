@@ -1,0 +1,65 @@
+<main class="game">
+  <header class="game__header">
+    <h1>Быки и коровы</h1>
+    <p class="game__rules">
+      Компьютер загадал {{ game.digitsCount }} разные цифры (0–9).
+      <b>Бык</b> — цифра угадана и стоит на своём месте,
+      <b>корова</b> — цифра есть в числе, но стоит в другом месте.
+    </p>
+  </header>
+
+  <!-- Ввод попытки. fieldset блокирует поле и кнопку, когда игра окончена -->
+  <form class="guess-form" (ngSubmit)="onSubmit()" autocomplete="off">
+    <fieldset [disabled]="game.isOver">
+      <label for="guess">Ваша попытка</label>
+      <div class="guess-form__row">
+        <input
+          id="guess"
+          name="guess"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="1234"
+          [(ngModel)]="guess"
+          [class.invalid]="error"
+        />
+        <button type="submit" class="btn btn--primary">
+          Попытка № {{ game.attemptsCount + 1 }}
+        </button>
+      </div>
+    </fieldset>
+    <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+  </form>
+
+  <section class="controls">
+    <span class="counter">Попыток: <b>{{ game.attemptsCount }}</b></span>
+    <div class="controls__buttons">
+      <button type="button" class="btn" (click)="onSurrender()" [disabled]="game.isOver">
+        Сдаться и показать ответ
+      </button>
+      <button type="button" class="btn" (click)="onNewGame()">Новая игра</button>
+    </div>
+  </section>
+
+  <!-- Сообщения об окончании игры -->
+  <p class="result result--win" *ngIf="game.status === 'won'">
+    🎉 Победа! Число <b>{{ game.answer }}</b> угадано за {{ attemptsWord(game.attemptsCount) }}.
+    Нажмите «Новая игра», чтобы сыграть ещё.
+  </p>
+  <p class="result result--lose" *ngIf="game.status === 'surrendered'">
+    Вы сдались. Загаданное число: <b>{{ game.answer }}</b>.
+  </p>
+
+  <section class="history">
+    <h2>История</h2>
+    <p class="history__empty" *ngIf="game.attemptsCount === 0">Ходов пока нет.</p>
+    <ol class="history__list" *ngIf="game.attemptsCount > 0">
+      <li *ngFor="let attempt of game.attempts; trackBy: trackById"
+          [class.history__item--win]="attempt.bulls === game.digitsCount">
+        <span class="history__guess">{{ attempt.guess }}</span>
+        <span class="history__arrow">→</span>
+        <span>{{ scoreText(attempt) }}</span>
+      </li>
+    </ol>
+  </section>
+</main>
